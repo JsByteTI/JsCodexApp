@@ -25,7 +25,7 @@ npm run ferramentas
 npm run build
 ```
 
-O `npm run ferramentas` é só na primeira vez: baixa do Google cerca de 130 MB de ferramentas do Android para a pasta do projeto, depois de você aceitar os termos delas. Se você já tem o Android SDK em `ANDROID_HOME`, com `platforms;android-33` e `build-tools`, pode pular esse passo.
+O `npm run ferramentas` é só na primeira vez: baixa do Google cerca de 140 MB de ferramentas do Android para a pasta do projeto, depois de você aceitar os termos delas. Se você já tem o Android SDK em `ANDROID_HOME`, com `platforms;android-33` e `build-tools`, pode pular esse passo.
 
 Na primeira vez, o `npm run build` cria a sua assinatura e pede uma senha. O APK sai na pasta `saida`.
 
@@ -39,9 +39,27 @@ Na primeira vez, o `npm run build` cria a sua assinatura e pede uma senha. O APK
 | `res/drawable-xxxhdpi/icon_front.png` | O desenho do ícone |
 | `res/drawable/icon_back.xml` | O fundo do ícone |
 
-## Instalar no telefone
+## Instalar no celular
 
-Precisa de Android 8 ou mais novo e de um telefone de 64 bits (arm64-v8a). Copie o APK para o telefone e abra; o Android vai pedir para permitir a instalação. Na primeira vez, escolha um modelo para baixar, de preferência no Wi-Fi: eles ocupam de 0,3 GB a alguns GB.
+Precisa de Android 8 ou mais novo e de um telefone de 64 bits (arm64-v8a).
+
+**Por USB:** ligue a Depuração USB nas Opções do desenvolvedor, conecte o cabo, toque em Permitir no celular e rode:
+
+```bash
+npm run abrir
+```
+
+**Por Wi-Fi, sem cabo (Android 11 ou mais novo):** com o celular e o computador na mesma rede, rode uma vez o comando abaixo e siga o que aparece na tela. Depois, `npm run abrir` instala e abre pelo Wi-Fi.
+
+```bash
+npm run wifi
+```
+
+Instalar de novo por cima mantém as conversas. Quando terminar, desligue a depuração no celular.
+
+**Sem computador:** copie o APK da pasta `saida` para o celular e abra; o Android vai pedir para permitir a instalação.
+
+Na primeira vez, escolha um modelo para baixar, de preferência no Wi-Fi: eles ocupam de 0,3 GB a alguns GB.
 
 ## Permissões
 

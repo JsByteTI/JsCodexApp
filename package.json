@@ -5,6 +5,8 @@
   "license": "SEE LICENSE IN LICENCA.md",
   "scripts": {
     "ferramentas": "node ferramentas.js",
-    "build": "node montar.js"
+    "build": "node montar.js",
+    "abrir": "node celular.js abrir",
+    "wifi": "node celular.js wifi"
   }
 }

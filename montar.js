@@ -7,15 +7,9 @@
 
 const { execFileSync, spawnSync } = require('node:child_process');
 const fs = require('node:fs');
-const os = require('node:os');
 const path = require('node:path');
+const { apkOf, exe, fail, readConfig, root, sdks } = require('./comum');
 
-const root = __dirname;
-const exe = process.platform === 'win32' ? '.exe' : '';
-const fail = (message) => {
-  console.error(`\nErro: ${message}`);
-  process.exit(1);
-};
 const run = (cmd, args, options) => {
   try {
     execFileSync(cmd, args, { cwd: root, stdio: 'inherit', ...options });
@@ -24,22 +18,14 @@ const run = (cmd, args, options) => {
   }
 };
 
-const config = JSON.parse(fs.readFileSync(path.join(root, 'config.json'), 'utf8'));
-if (!config.nome || /[<>&"\n]/.test(config.nome)) fail('confira "nome" em config.json');
-if (!/^[a-z]\w*(\.[a-z]\w*)+$/i.test(config.pacote)) fail('"pacote" em config.json deve ser como com.seunome.seuapp');
-if (config.pacote === 'com.jsbyte.jscodex') fail('esse pacote é do JsCodex oficial; escolha outro em config.json');
-if (!/^\d+(\.\d+)*$/.test(config.versao)) fail('"versao" em config.json deve ser como 1.0.0');
-if (!Number.isInteger(config.codigo) || config.codigo < 1) fail('"codigo" em config.json deve ser um número inteiro, maior a cada atualização');
-
+const config = readConfig();
 const java = (name) => (process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', name + exe) : name);
 if (spawnSync(java('java'), ['-version'], { stdio: 'ignore' }).status !== 0 || spawnSync(java('keytool'), ['-help'], { stdio: 'ignore' }).error) {
   fail(`falta o Java, 11 ou mais novo. ${{ linux: 'No Ubuntu ou Debian: sudo apt install openjdk-17-jre-headless', darwin: 'No macOS: brew install openjdk@17' }[process.platform] ?? 'Baixe em https://adoptium.net'}`);
 }
 
-// A pasta baixada pelo npm run ferramentas vem primeiro; depois, um Android SDK que já exista.
 const newest = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).sort((a, b) => b.localeCompare(a, 'en', { numeric: true })).map((name) => path.join(dir, name)) : []);
-const found = [path.join(root, 'ferramentas'), process.env.ANDROID_HOME, process.env.ANDROID_SDK_ROOT, path.join(os.homedir(), 'Android/Sdk'), path.join(os.homedir(), 'Library/Android/sdk'), process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Android/Sdk')]
-  .filter(Boolean)
+const found = sdks
   .map((sdk) => ({
     platform: path.join(sdk, 'platforms/android-33/android.jar'),
     tools: newest(path.join(sdk, 'build-tools')).find((dir) => ['aapt', 'zipalign'].every((name) => fs.existsSync(path.join(dir, name + exe)))),
@@ -75,10 +61,11 @@ run(path.join(tools, 'aapt' + exe), ['add', raw, 'classes.dex', ...libs], { cwd:
 console.log('[3/4] Alinhando o APK...');
 run(path.join(tools, 'zipalign' + exe), ['-f', '4', raw, aligned]);
 
-const out = path.join(work, `${config.nome.normalize('NFD').replace(/[^\w.-]+/g, '') || 'app'}-${config.versao}.apk`);
+const out = apkOf(config);
 fs.rmSync(out, { force: true });
 console.log(`[4/4] Assinando com ${path.basename(key)}...${password ? '' : ' Digite a senha da assinatura; ela não aparece na tela.'}`);
 if (spawnSync(java('java'), ['-jar', signer, 'sign', '--ks', key, ...(password ? ['--ks-pass', 'env:ASSINATURA_SENHA'] : []), '--out', out, aligned], { stdio: ['inherit', 'inherit', 'pipe'] }).status !== 0) fail('o app não foi assinado. Confira a senha');
 for (const file of [manifest, raw, aligned]) fs.rmSync(file, { force: true });
 fs.rmSync(`${out}.idsig`, { force: true });
 console.log(`\nPronto: ${out} (${(fs.statSync(out).size / 1e6).toFixed(1).replace('.', ',')} MB)`);
+console.log('Para instalar e abrir no celular: npm run abrir');
