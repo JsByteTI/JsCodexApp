@@ -21,13 +21,60 @@ const PLATFORM = ['platform-33-ext3_r03.zip', 67334237, '394bc86d8d3452aa4d419b6
 
 const target = path.join(__dirname, 'ferramentas');
 
-async function install([file, size, sum], place) {
+const mb = (bytes) => (bytes / 1e6).toFixed(1).replace('.', ',');
+const step = (text) => console.log(`  ${text}`);
+
+/** Uma linha só, que se atualiza; fora de um terminal, uma linha a cada 25%. */
+function progress(size) {
+  const start = Date.now();
+  let shown = 0;
+  let quarter = 0;
+  return (done) => {
+    const now = Date.now();
+    const part = Math.min(done / size, 1);
+    const speed = done / Math.max((now - start) / 1000, 0.1);
+    const left = Math.ceil((size - done) / speed);
+    const line = `${String(Math.floor(part * 100)).padStart(3)}%  ${mb(done)} de ${mb(size)} MB  ${mb(speed)} MB/s${done < size ? `  faltam ${left} s` : ''}`;
+    if (process.stdout.isTTY) {
+      if (now - shown < 150 && done < size) return;
+      shown = now;
+      const filled = Math.round(part * 20);
+      process.stdout.write(`\r  Baixando  [${'#'.repeat(filled)}${'.'.repeat(20 - filled)}] ${line}\x1b[K${done >= size ? '\n' : ''}`);
+    } else if (Math.floor(part * 4) > quarter) {
+      quarter = Math.floor(part * 4);
+      step(`Baixando  ${line}`);
+    }
+  };
+}
+
+async function download(url, size) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`o Google respondeu ${response.status} para ${url}`);
+  const show = progress(size);
+  const parts = [];
+  let done = 0;
+  try {
+    for await (const part of response.body) {
+      parts.push(part);
+      done += part.length;
+      show(done);
+    }
+  } catch (err) {
+    if (process.stdout.isTTY) console.log();
+    throw new Error('a conexão caiu no meio do download; rode de novo', { cause: err });
+  }
+  return Buffer.concat(parts);
+}
+
+const filesIn = (dir) => fs.readdirSync(dir, { withFileTypes: true }).reduce((sum, item) => sum + (item.isDirectory() ? filesIn(path.join(dir, item.name)) : 1), 0);
+
+async function install([file, size, sum], place, title) {
   const dir = path.join(target, place);
-  if (fs.existsSync(dir)) return console.log(`Já está aqui: ${place}`);
-  console.log(`Baixando ${file} (${Math.round(size / 1e6)} MB)...`);
-  const response = await fetch(FROM + file);
-  if (!response.ok) throw new Error(`o Google respondeu ${response.status} para ${file}`);
-  const data = Buffer.from(await response.arrayBuffer());
+  console.log(`\n${title}`);
+  if (fs.existsSync(dir)) return step(`Já está em ${dir}`);
+  step(`Endereço  ${FROM}${file}`);
+  const data = await download(FROM + file, size);
+  step('Conferindo se o arquivo chegou inteiro...');
   if (crypto.createHash('sha1').update(data).digest('hex') !== sum) throw new Error(`${file} chegou diferente do esperado; tente de novo`);
   const work = fs.mkdtempSync(path.join(target, 'baixando-'));
   try {
@@ -35,11 +82,13 @@ async function install([file, size, sum], place) {
     const out = path.join(work, 'conteudo');
     fs.writeFileSync(zip, data);
     fs.mkdirSync(out);
+    step('Extraindo os arquivos...');
     // O tar do Windows e o do macOS abrem zip; o do Linux, não.
     if (process.platform === 'linux') execFileSync('unzip', ['-q', zip, '-d', out], { stdio: 'inherit' });
     else execFileSync('tar', ['-xf', zip, '-C', out], { stdio: 'inherit' });
     fs.mkdirSync(path.dirname(dir), { recursive: true });
     fs.renameSync(path.join(out, fs.readdirSync(out)[0]), dir); // o zip traz uma pasta só
+    step(`Pronto    ${filesIn(dir)} arquivos em ${dir}`);
   } catch (err) {
     throw err.code === 'ENOENT' && err.path === 'unzip' ? new Error('falta o unzip; no Ubuntu: sudo apt install unzip') : err;
   } finally {
@@ -55,9 +104,10 @@ async function main() {
   prompt.close();
   if (!/^s(im)?$/i.test(answer.trim())) return console.log('Nada foi baixado.');
   fs.mkdirSync(target, { recursive: true });
-  await install(BUILD_TOOLS, 'build-tools/34.0.0');
-  await install(PLATFORM, 'platforms/android-33');
-  console.log('\nPronto. Agora rode: npm run build');
+  for (const name of fs.readdirSync(target)) if (name.startsWith('baixando-')) fs.rmSync(path.join(target, name), { recursive: true, force: true }); // sobra de um download interrompido
+  await install(BUILD_TOOLS, 'build-tools/34.0.0', '[1/2] Ferramentas de montagem do Android');
+  await install(PLATFORM, 'platforms/android-33', '[2/2] Plataforma do Android 13');
+  console.log('\nTudo pronto. Agora rode: npm run build');
 }
 
 main().catch((err) => {

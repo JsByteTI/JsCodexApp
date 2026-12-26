@@ -67,14 +67,18 @@ fs.writeFileSync(manifest, fs.readFileSync(path.join(root, 'base/AndroidManifest
 
 const base = path.join(root, 'base');
 const libs = fs.readdirSync(path.join(base, 'lib/arm64-v8a')).map((name) => `lib/arm64-v8a/${name}`);
+console.log(`Montando ${config.nome} ${config.versao} (${config.pacote})\nFerramentas: ${tools}\n`);
+console.log('[1/4] Juntando o código do app, as telas e o ícone...');
 run(path.join(tools, 'aapt' + exe), ['package', '-f', '-M', manifest, '-I', platform, '-S', path.join(root, 'res'), '-A', path.join(base, 'assets'), '-F', raw]);
+console.log('[2/4] Colocando o Node.js e o motor da IA local...');
 run(path.join(tools, 'aapt' + exe), ['add', raw, 'classes.dex', ...libs], { cwd: base, stdio: ['ignore', 'ignore', 'inherit'] });
+console.log('[3/4] Alinhando o APK...');
 run(path.join(tools, 'zipalign' + exe), ['-f', '4', raw, aligned]);
 
 const out = path.join(work, `${config.nome.normalize('NFD').replace(/[^\w.-]+/g, '') || 'app'}-${config.versao}.apk`);
 fs.rmSync(out, { force: true });
-console.log('Assinando. Se pedir, digite a senha da sua assinatura.');
+console.log(`[4/4] Assinando com ${path.basename(key)}...${password ? '' : ' Digite a senha da assinatura; ela não aparece na tela.'}`);
 if (spawnSync(java('java'), ['-jar', signer, 'sign', '--ks', key, ...(password ? ['--ks-pass', 'env:ASSINATURA_SENHA'] : []), '--out', out, aligned], { stdio: ['inherit', 'inherit', 'pipe'] }).status !== 0) fail('o app não foi assinado. Confira a senha');
 for (const file of [manifest, raw, aligned]) fs.rmSync(file, { force: true });
 fs.rmSync(`${out}.idsig`, { force: true });
-console.log(`\nPronto: ${out}`);
+console.log(`\nPronto: ${out} (${(fs.statSync(out).size / 1e6).toFixed(1).replace('.', ',')} MB)`);
