@@ -1,0 +1,1 @@
+let t=e=>e;if(process.env.JSUI_LANG)try{const{createI18n:e}=require("jsui/i18n");t=e({source:"pt",fallback:"en",languages:Object.fromEntries(["en","es","fr","de","it"].map(r=>[r,()=>require("./languages/"+r)]))}).t}catch(e){if(e.code!=="MODULE_NOT_FOUND")throw e}module.exports={t};

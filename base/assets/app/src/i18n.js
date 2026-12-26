@@ -1,0 +1,1 @@
+"use strict";const{createI18n:n}=require("../lib/jsui/i18n"),r=require("./paths"),e=n({source:"pt",fallback:"en",file:r.language,languages:Object.fromEntries(["en","es","fr","de","it"].map(a=>[a,()=>require(`./languages/${a}`)]))});process.env.JSUI_LANG=e.language,module.exports={...e,locale:e.language==="pt"?"pt-BR":e.language};

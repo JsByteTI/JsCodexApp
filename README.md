@@ -1,22 +1,48 @@
 # JsCodex
 
-Um agente de inteligência artificial para Android que conversa, cria e edita código e executa tarefas nos seus projetos.
+**English** · [Português](README.pt.md)
 
-- **Modelo local:** roda no próprio telefone e funciona sem internet depois de baixado.
-- **Claude Code (opcional):** instalado pelo app quando você pede; usa internet e a sua conta Claude.
-- **Editor e terminal** dentro do app, com Node.js pronto para usar.
+An artificial intelligence agent for Android that chats, creates and edits code, and runs tasks in your projects.
 
-Este repositório traz o aplicativo **já compilado** e um script para você montar o seu próprio APK, com o seu nome, o seu ícone e a sua assinatura. O código-fonte original não está aqui.
+- **Local model:** runs on the phone itself and works offline once downloaded.
+- **Claude Code (optional):** installed by the app when you ask for it; uses the internet and your Claude account.
+- **Editor and terminal** inside the app, with Node.js ready to use.
+- **Six languages:** English, Portuguese, Spanish, French, German and Italian.
 
-## Montar o seu APK
+## Screens
 
-Você precisa do [Node.js](https://nodejs.org) 18 ou mais novo e do Java 11 ou mais novo. No Ubuntu ou Debian, o Java se instala assim:
+<table>
+  <tr>
+    <td align="center"><img src="prints/home.png" width="240" alt="Home"><br><b>Home</b><br>Chats and model in one place</td>
+    <td align="center"><img src="prints/local-ai.png" width="240" alt="Local AI"><br><b>Local AI</b><br>Creates code offline, on the phone</td>
+    <td align="center"><img src="prints/editor.png" width="240" alt="Editor"><br><b>Editor</b><br>JsCode, with tabs and file explorer</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="prints/console.png" width="240" alt="Console"><br><b>Console</b><br>Terminal with Node.js ready to use</td>
+    <td align="center"><img src="prints/permission.png" width="240" alt="You decide"><br><b>You decide</b><br>Asks before editing or running</td>
+    <td align="center"><img src="prints/claude.png" width="240" alt="Claude"><br><b>Claude</b><br>Optional, with your own account</td>
+  </tr>
+</table>
+
+<sub>Home, You decide and Claude were captured on a phone. Local AI, Editor and Console are the app's screens rendered on a computer, with a sample project.</sub>
+
+### Claude at work
+
+<p align="center"><a href="prints/claude-demo.mp4"><img src="prints/claude-demo.gif" width="300" alt="Claude creating a tip calculator in JsCodex"></a><br>Recorded on a phone: Claude writes a tip calculator, asks for permission, and it runs in the editor.<br><a href="prints/claude-demo.mp4">Watch the video</a> (65 s). The preview plays at double speed, and the waits were shortened.</p>
+
+## About this repository
+
+This repository has the app **already compiled** and a script to build your own APK, with your name, your icon and your signature. The original source code is not here.
+
+## Build your APK
+
+You need [Node.js](https://nodejs.org) 18 or newer and Java 11 or newer. On Ubuntu or Debian, install Java like this:
 
 ```bash
 sudo apt install openjdk-17-jre-headless unzip
 ```
 
-Depois:
+Then:
 
 ```bash
 git clone https://github.com/JsByteTI/JsCodexApp.git
@@ -25,56 +51,56 @@ npm run ferramentas
 npm run build
 ```
 
-O `npm run ferramentas` é só na primeira vez: baixa do Google cerca de 140 MB de ferramentas do Android para a pasta do projeto, depois de você aceitar os termos delas. Se você já tem o Android SDK em `ANDROID_HOME`, com `platforms;android-33` e `build-tools`, pode pular esse passo.
+`npm run ferramentas` ("tools") is only for the first time: it downloads about 140 MB of Android tools from Google into the project folder, after you accept their terms. If you already have the Android SDK in `ANDROID_HOME`, with `platforms;android-33` and `build-tools`, you can skip this step.
 
-Na primeira vez, o `npm run build` cria a sua assinatura e pede uma senha. O APK sai na pasta `saida`.
+The first time, `npm run build` creates your signature and asks for a password. The APK is written to the `saida` folder. The scripts print their messages in Portuguese.
 
-**Guarde o arquivo `assinatura.keystore` e a senha.** Sem os dois você não consegue atualizar o seu app. Nunca envie esse arquivo para o GitHub; o `.gitignore` já o deixa de fora.
+**Keep the `assinatura.keystore` file and its password.** Without both you cannot update your app. Never upload that file to GitHub; `.gitignore` already leaves it out.
 
-### O que você pode mudar
+### What you can change
 
-| Onde | O quê |
+| Where | What |
 |---|---|
-| `config.json` | `nome` do app, `pacote` (troque `com.seunome.jscodex` por um só seu), `versao` e `codigo` (aumente a cada atualização) |
-| `res/drawable-xxxhdpi/icon_front.png` | O desenho do ícone |
-| `res/drawable/icon_back.xml` | O fundo do ícone |
+| `config.json` | `nome`: app name; `pacote`: package (replace `com.seunome.jscodex` with one of your own); `versao` and `codigo`: version and version code (raise them on every update) |
+| `res/drawable-xxxhdpi/icon_front.png` | The icon artwork |
+| `res/drawable/icon_back.xml` | The icon background |
 
-## Instalar no celular
+## Install on the phone
 
-Precisa de Android 8 ou mais novo e de um telefone de 64 bits (arm64-v8a).
+You need Android 8 or newer and a 64-bit phone (arm64-v8a).
 
-**Por USB:** ligue a Depuração USB nas Opções do desenvolvedor, conecte o cabo, toque em Permitir no celular e rode:
+**Over USB:** turn on USB debugging in Developer options, plug in the cable, tap Allow on the phone and run:
 
 ```bash
 npm run abrir
 ```
 
-**Por Wi-Fi, sem cabo (Android 11 ou mais novo):** com o celular e o computador na mesma rede, rode uma vez o comando abaixo e siga o que aparece na tela. Depois, `npm run abrir` instala e abre pelo Wi-Fi.
+**Over Wi-Fi, no cable (Android 11 or newer):** with the phone and the computer on the same network, run the command below once and follow what appears on the screen. After that, `npm run abrir` ("open") installs and opens the app over Wi-Fi.
 
 ```bash
 npm run wifi
 ```
 
-Instalar de novo por cima mantém as conversas. Quando terminar, desligue a depuração no celular.
+Installing again over the app keeps your chats. When you finish, turn debugging off on the phone.
 
-**Sem computador:** copie o APK da pasta `saida` para o celular e abra; o Android vai pedir para permitir a instalação.
+**Without a computer:** copy the APK from the `saida` folder to the phone and open it; Android will ask you to allow the installation.
 
-Na primeira vez, escolha um modelo para baixar, de preferência no Wi-Fi: eles ocupam de 0,3 GB a alguns GB.
+The first time, choose a model to download, preferably over Wi-Fi: they take from 0.3 GB to a few GB.
 
-## Permissões
+## Permissions
 
-- **Todos os arquivos** (opcional): só para mexer em projetos fora da pasta do app.
-- **Notificações e segundo plano:** para continuar uma tarefa com o app fora da tela.
-- **Internet:** para baixar modelos e usar o Claude.
+- **All files** (optional): only to work on projects outside the app folder.
+- **Notifications and background:** to continue a task while the app is off screen.
+- **Internet:** to download models and use Claude.
 
-## Seus dados
+## Your data
 
-Com o modelo local, as conversas e os arquivos ficam no telefone. Ao usar o Claude, as mensagens e os arquivos que ele ler vão para a Anthropic, com a sua conta. O agente pede permissão antes de editar ou executar; confira o que ele propõe.
+With the local model, chats and files stay on the phone. When you use Claude, the messages and the files it reads go to Anthropic, under your account. The agent asks for permission before editing or running anything; check what it proposes.
 
-## Licença
+## License
 
-Leia a [LICENCA.md](LICENCA.md). As licenças dos programas incluídos estão em [LICENCAS-DE-TERCEIROS.txt](LICENCAS-DE-TERCEIROS.txt).
+Read [LICENCA.md](LICENCA.md). The licenses of the included programs are in [LICENCAS-DE-TERCEIROS.txt](LICENCAS-DE-TERCEIROS.txt).
 
-Claude é marca da Anthropic, que não participa deste projeto.
+Claude is a trademark of Anthropic, which does not take part in this project.
 
 [jsbyte.com.br](https://jsbyte.com.br) · [github.com/JsByteTI](https://github.com/JsByteTI)

@@ -1,3 +1,19 @@
+# License
+
+**English** · [Português](#licença)
+
+© JsByte. All rights reserved, with this permission:
+
+- You may download this project, build your own APK, change the name, the package and the icon, and use the app.
+- To distribute or sell an app built from here, ask JsByte for permission first.
+- Do not present your build as the official version of JsCodex.
+
+The app is provided as is, without warranty.
+
+The third-party programs included follow their own licenses, in [LICENCAS-DE-TERCEIROS.txt](LICENCAS-DE-TERCEIROS.txt).
+
+---
+
 # Licença
 
 © JsByte. Todos os direitos reservados, com esta permissão:
