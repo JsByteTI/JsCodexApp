@@ -1,0 +1,1 @@
+"use strict";function u(a){const t={},s=/"((?:[^"\\]|\\.)*)"\s*:\s*(?:"((?:[^"\\]|\\u[\da-fA-F]{4}|\\[^u])*)|[^",{}[\]]+)/gs;for(const[,e,r]of a.matchAll(s))r!==void 0&&(t[e]=JSON.parse(`"${r.replace(/[\u0000-\u001f]/g,n=>`\\u${n.charCodeAt(0).toString(16).padStart(4,"0")}`)}"`));return t}module.exports={partialArgs:u};

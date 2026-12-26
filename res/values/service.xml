@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- foregroundServiceType "specialUse" (0x40000000), nome que o SDK 33 usado na geração ainda não conhece. -->
+  <integer name="service_special_use">1073741824</integer>
+</resources>

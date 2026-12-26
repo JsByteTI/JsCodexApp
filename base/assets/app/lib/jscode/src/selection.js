@@ -1,0 +1,1 @@
+function c(e,u,i){if(!e)return[0,0];const n=a=>{const o=i(a);return/[\p{L}\p{M}\p{N}_$]/u.test(o)?"word":/\s/u.test(o)?"space":"symbol"};let t=Math.min(e-1,Math.max(0,u)),r=t+1;const s=n(t);for(;t&&n(t-1)===s;)t--;for(;r<e&&n(r)===s;)r++;return[t,r]}module.exports=c;

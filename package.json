@@ -1,0 +1,9 @@
+{
+  "name": "jscodex-app",
+  "private": true,
+  "description": "Monte o seu APK do JsCodex",
+  "license": "SEE LICENSE IN LICENCA.md",
+  "scripts": {
+    "build": "node montar.js"
+  }
+}

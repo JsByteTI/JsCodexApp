@@ -1,0 +1,24 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="@@PACOTE@@" android:versionCode="@@CODIGO@@" android:versionName="@@VERSAO@@">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <application android:icon="@mipmap/icon" android:networkSecurityConfig="@xml/network" android:label="@@NOME@@" android:allowBackup="false" android:extractNativeLibs="true" android:enableOnBackInvokedCallback="false"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <meta-data android:name="jsui.plugin" android:value="com.jsbyte.jscodex.JsCodexPlugin"/>
+        <provider android:name="com.jsbyte.jscodex.SharedFiles" android:authorities="@@PACOTE@@.files" android:exported="false" android:grantUriPermissions="true"/>
+        <service android:name="com.jsbyte.jscodex.BackgroundService" android:exported="false" android:foregroundServiceType="@integer/service_special_use"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Agente de IA local: gera respostas e baixa modelos fora da tela"/></service>
+        <activity android:name="com.jsbyte.jsui.MainActivity" android:exported="true" android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

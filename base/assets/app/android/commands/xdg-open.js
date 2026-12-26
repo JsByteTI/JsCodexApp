@@ -1,0 +1,1 @@
+"use strict";const{connect:t}=require("../../src/engine-link");async function o(e=""){if(!/^https?:\/\//i.test(e))throw new Error("uso: xdg-open https://...");const{link:s}=await t(process.env.JSCODEX_APP);try{await s.call({call:"openUrl",url:e})}finally{s.close()}}o(process.argv[2]).catch(e=>{console.error(e.message),process.exitCode=1});

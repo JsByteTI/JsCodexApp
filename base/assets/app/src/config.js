@@ -1,0 +1,1 @@
+"use strict";const i=require("node:fs"),t=require("./paths");function o(){let e;try{e=i.readFileSync(t.configFile,"utf8")}catch(r){if(r.code==="ENOENT")return{};throw r}try{return JSON.parse(e)}catch(r){throw new Error(`Configura\xE7\xE3o inv\xE1lida em ${t.configFile}: ${r.message}`)}}module.exports={loadConfig:o};

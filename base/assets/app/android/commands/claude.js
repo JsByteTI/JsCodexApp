@@ -1,0 +1,4 @@
+"use strict";const i=require("node:readline/promises"),{pathToFileURL:c}=require("node:url"),e=require("../claude-code");async function l(){if(!e.installed()){console.log(`O Claude Code ${e.VERSION} ainda n\xE3o est\xE1 instalado.`),console.log(`Vou baixar ${e.MEGABYTES} MB de registry.npmjs.org, o endere\xE7o oficial.`),console.log(`Para usar \xE9 preciso internet e uma conta Claude ou da API.
+`),process.stdin.isTTY||process.exit(1);const o=i.createInterface({input:process.stdin,output:process.stdout}),t=await o.question("Instalar agora? [S/n] ");if(o.close(),/^\s*n/i.test(t))return;let s=-1;await e.install((a,n)=>{const r=Math.floor(a/n*100);r!==s&&process.stdout.write(`\rBaixando ${s=r}% `)}),console.log(`\rInstalado.        
+`)}Object.assign(process.env,e.environment()),process.argv[1]=e.program,await import(c(e.program).href)}l().catch(o=>{console.error(`
+N\xE3o consegui abrir o Claude Code: ${o.message}`),process.exitCode=1});
