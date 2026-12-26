@@ -1,6 +1,7 @@
 'use strict';
 
-// Monta o seu APK do JsCodex com o Android SDK:
+// Monta o seu APK do JsCodex:
+//   npm run ferramentas   uma vez, se você não tem o Android SDK
 //   npm run build
 // O nome, o pacote e a versão vêm de config.json; o ícone, de res/.
 
@@ -19,7 +20,7 @@ const run = (cmd, args, options) => {
   try {
     execFileSync(cmd, args, { cwd: root, stdio: 'inherit', ...options });
   } catch (err) {
-    fail(err.code === 'ENOENT' ? `não encontrei ${cmd}. Instale o Java 11 ou mais novo` : `${path.basename(cmd)} falhou`);
+    fail(`${path.basename(cmd)} falhou${err.code ? ` (${err.code})` : ''}`);
   }
 };
 
@@ -30,18 +31,24 @@ if (config.pacote === 'com.jsbyte.jscodex') fail('esse pacote é do JsCodex ofic
 if (!/^\d+(\.\d+)*$/.test(config.versao)) fail('"versao" em config.json deve ser como 1.0.0');
 if (!Number.isInteger(config.codigo) || config.codigo < 1) fail('"codigo" em config.json deve ser um número inteiro, maior a cada atualização');
 
-const sdk = [process.env.ANDROID_HOME, process.env.ANDROID_SDK_ROOT, path.join(os.homedir(), 'Android/Sdk'), path.join(os.homedir(), 'Library/Android/sdk'), process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Android/Sdk')]
-  .find((dir) => dir && fs.existsSync(path.join(dir, 'build-tools')));
-if (!sdk) fail('Android SDK não encontrado. Instale e informe a pasta em ANDROID_HOME');
-const platform = path.join(sdk, 'platforms/android-33/android.jar');
-if (!fs.existsSync(platform)) fail('falta a plataforma 33. Instale com: sdkmanager "platforms;android-33"');
-const tools = fs.readdirSync(path.join(sdk, 'build-tools')).sort((a, b) => b.localeCompare(a, 'en', { numeric: true }))
-  .map((name) => path.join(sdk, 'build-tools', name))
-  .find((dir) => ['aapt', 'zipalign'].every((name) => fs.existsSync(path.join(dir, name + exe))));
-if (!tools) fail('faltam as ferramentas de montagem. Instale com: sdkmanager "build-tools;34.0.0"');
+const java = (name) => (process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', name + exe) : name);
+if (spawnSync(java('java'), ['-version'], { stdio: 'ignore' }).status !== 0 || spawnSync(java('keytool'), ['-help'], { stdio: 'ignore' }).error) {
+  fail(`falta o Java, 11 ou mais novo. ${{ linux: 'No Ubuntu ou Debian: sudo apt install openjdk-17-jre-headless', darwin: 'No macOS: brew install openjdk@17' }[process.platform] ?? 'Baixe em https://adoptium.net'}`);
+}
+
+// A pasta baixada pelo npm run ferramentas vem primeiro; depois, um Android SDK que já exista.
+const newest = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).sort((a, b) => b.localeCompare(a, 'en', { numeric: true })).map((name) => path.join(dir, name)) : []);
+const found = [path.join(root, 'ferramentas'), process.env.ANDROID_HOME, process.env.ANDROID_SDK_ROOT, path.join(os.homedir(), 'Android/Sdk'), path.join(os.homedir(), 'Library/Android/sdk'), process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Android/Sdk')]
+  .filter(Boolean)
+  .map((sdk) => ({
+    platform: path.join(sdk, 'platforms/android-33/android.jar'),
+    tools: newest(path.join(sdk, 'build-tools')).find((dir) => ['aapt', 'zipalign'].every((name) => fs.existsSync(path.join(dir, name + exe)))),
+  }))
+  .find(({ platform, tools }) => tools && fs.existsSync(platform));
+if (!found) fail('faltam as ferramentas de montagem do Android. Rode uma vez: npm run ferramentas');
+const { platform, tools } = found;
 const signer = ['lib/apksigner.jar', 'apksigner.jar'].map((name) => path.join(tools, name)).find((file) => fs.existsSync(file));
 if (!signer) fail(`apksigner.jar não encontrado em ${tools}`);
-const java = (name) => (process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', name + exe) : name);
 
 const key = path.resolve(root, process.env.ASSINATURA ?? 'assinatura.keystore');
 const password = process.env.ASSINATURA_SENHA;

@@ -4,6 +4,7 @@
   "description": "Monte o seu APK do JsCodex",
   "license": "SEE LICENSE IN LICENCA.md",
   "scripts": {
+    "ferramentas": "node ferramentas.js",
     "build": "node montar.js"
   }
 }

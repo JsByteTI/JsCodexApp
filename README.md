@@ -10,14 +10,10 @@ Este repositório traz o aplicativo **já compilado** e um script para você mon
 
 ## Montar o seu APK
 
-Você precisa de:
-
-- [Node.js](https://nodejs.org) 18 ou mais novo
-- Java 11 ou mais novo
-- Android SDK, com a pasta dele em `ANDROID_HOME` e estes pacotes:
+Você precisa do [Node.js](https://nodejs.org) 18 ou mais novo e do Java 11 ou mais novo. No Ubuntu ou Debian, o Java se instala assim:
 
 ```bash
-sdkmanager "platforms;android-33" "build-tools;34.0.0"
+sudo apt install openjdk-17-jre-headless unzip
 ```
 
 Depois:
@@ -25,10 +21,13 @@ Depois:
 ```bash
 git clone https://github.com/JsByteTI/JsCodexApp.git
 cd JsCodexApp
+npm run ferramentas
 npm run build
 ```
 
-Na primeira vez ele cria a sua assinatura e pede uma senha. O APK sai na pasta `saida`.
+O `npm run ferramentas` é só na primeira vez: baixa do Google cerca de 130 MB de ferramentas do Android para a pasta do projeto, depois de você aceitar os termos delas. Se você já tem o Android SDK em `ANDROID_HOME`, com `platforms;android-33` e `build-tools`, pode pular esse passo.
+
+Na primeira vez, o `npm run build` cria a sua assinatura e pede uma senha. O APK sai na pasta `saida`.
 
 **Guarde o arquivo `assinatura.keystore` e a senha.** Sem os dois você não consegue atualizar o seu app. Nunca envie esse arquivo para o GitHub; o `.gitignore` já o deixa de fora.
 
