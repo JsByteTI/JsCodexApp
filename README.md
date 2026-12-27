@@ -2,6 +2,8 @@
 
 **English** · [Português](README.pt.md)
 
+**Website, videos and documentation: [codex.jsbyte.com.br](https://codex.jsbyte.com.br/en)**
+
 An artificial intelligence agent for Android that chats, creates and edits code, and runs tasks in your projects.
 
 - **Local model:** runs on the phone itself and works offline once downloaded.
