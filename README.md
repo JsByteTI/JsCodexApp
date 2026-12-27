@@ -10,6 +10,8 @@ An artificial intelligence agent for Android that chats, creates and edits code,
 - **Editor and terminal** inside the app, with Node.js ready to use.
 - **Six languages:** English, Portuguese, Spanish, French, German and Italian.
 
+<p align="center"><a href="https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.0/JsCodex-0.1.0.apk"><img src="prints/download.svg" width="260" alt="Download APK"></a><br>Version 0.1.0, 118 MB. Android 8 or newer, 64-bit (arm64-v8a). Open the file on the phone and allow the installation.</p>
+
 ## 3 C++ games, made on a phone
 
 <p align="center"><a href="prints/games-demo.mp4"><img src="prints/games-demo.gif" width="720" alt="Claude creating Neon Breakout, Neon Shooter and Fruit Slash in JsCodex"></a><br>Claude writes each game in C++ with SDL3, the app compiles it on the phone, and it opens full screen.<br><a href="prints/games-demo.mp4">Watch the video</a> (91 s). Recorded on a phone, with the waits cut and the footage sped up; a script typed the requests and played. Creating each game took about 2 to 9 minutes.</p>
@@ -88,7 +90,7 @@ npm run wifi
 
 Installing again over the app keeps your chats. When you finish, turn debugging off on the phone.
 
-**Without a computer:** copy the APK from the `saida` folder to the phone and open it; Android will ask you to allow the installation.
+**Without a computer:** [download the ready-made APK](https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.0/JsCodex-0.1.0.apk) on the phone and open it. If you built your own, copy the APK from the `saida` folder to the phone and open it. Android will ask you to allow the installation.
 
 The first time, choose a model to download, preferably over Wi-Fi: they take from 0.3 GB to a few GB.
 

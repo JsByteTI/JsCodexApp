@@ -10,6 +10,8 @@ Um agente de inteligência artificial para Android que conversa, cria e edita c�
 - **Editor e terminal** dentro do app, com Node.js pronto para usar.
 - **Seis idiomas:** português, inglês, espanhol, francês, alemão e italiano.
 
+<p align="center"><a href="https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.0/JsCodex-0.1.0.apk"><img src="prints/baixar.svg" width="260" alt="Baixar o APK"></a><br>Versão 0.1.0, 118 MB. Android 8 ou mais novo, de 64 bits (arm64-v8a). Abra o arquivo no celular e autorize a instalação.</p>
+
 ## 3 jogos em C++, feitos no celular
 
 <p align="center"><a href="prints/games-demo.mp4"><img src="prints/games-demo.gif" width="720" alt="O Claude criando Neon Breakout, Neon Shooter e Fruit Slash no JsCodex"></a><br>O Claude escreve cada jogo em C++ com SDL3, o app compila no próprio telefone, e ele abre em tela cheia.<br><a href="prints/games-demo.mp4">Ver o vídeo</a> (91 s, em inglês). Gravado em um celular, com as esperas cortadas e a imagem acelerada; um script digitou os pedidos e jogou. Criar cada jogo levou de 2 a 9 minutos.</p>
@@ -88,7 +90,7 @@ npm run wifi
 
 Instalar de novo por cima mantém as conversas. Quando terminar, desligue a depuração no celular.
 
-**Sem computador:** copie o APK da pasta `saida` para o celular e abra; o Android vai pedir para permitir a instalação.
+**Sem computador:** [baixe o APK pronto](https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.0/JsCodex-0.1.0.apk) no celular e abra. Se você montou o seu, copie o APK da pasta `saida` para o celular e abra. O Android vai pedir para permitir a instalação.
 
 Na primeira vez, escolha um modelo para baixar, de preferência no Wi-Fi: eles ocupam de 0,3 GB a alguns GB.
 
