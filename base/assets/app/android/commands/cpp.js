@@ -1,0 +1,1 @@
+"use strict";const r=require("node:path"),{build:o}=require("../cpp"),s=r.basename(process.argv[1],".js");o(process.argv.slice(2),{cpp:s.endsWith("++")}).then(e=>{process.exitCode=e},e=>{console.error(`${s}: ${e.message}`),process.exitCode=1});

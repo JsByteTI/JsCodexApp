@@ -8,6 +8,7 @@
 const { execFileSync, spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const zlib = require('node:zlib');
 const { apkOf, exe, fail, readConfig, root, sdks } = require('./comum');
 
 const run = (cmd, args, options) => {
@@ -52,11 +53,20 @@ const values = { NOME: config.nome, PACOTE: config.pacote, VERSAO: config.versao
 fs.writeFileSync(manifest, fs.readFileSync(path.join(root, 'base/AndroidManifest.xml'), 'utf8').replace(/@@(\w+)@@/g, (_, name) => values[name]));
 
 const base = path.join(root, 'base');
-const libs = fs.readdirSync(path.join(base, 'lib/arm64-v8a')).map((name) => `lib/arm64-v8a/${name}`);
+const folder = path.join(base, 'lib/arm64-v8a');
+// O compilador passa do limite de tamanho do GitHub e vem compactado; é aberto na primeira montagem.
+for (const name of fs.readdirSync(folder).filter((file) => file.endsWith('.gz'))) {
+  const [from, to] = [path.join(folder, name), path.join(folder, name.slice(0, -3))];
+  if (fs.existsSync(to) && fs.statSync(to).mtimeMs >= fs.statSync(from).mtimeMs) continue;
+  console.log(`Abrindo ${name}...`);
+  fs.writeFileSync(`${to}.parte`, zlib.gunzipSync(fs.readFileSync(from)));
+  fs.renameSync(`${to}.parte`, to);
+}
+const libs = fs.readdirSync(folder).filter((name) => name.endsWith('.so')).map((name) => `lib/arm64-v8a/${name}`);
 console.log(`Montando ${config.nome} ${config.versao} (${config.pacote})\nFerramentas: ${tools}\n`);
 console.log('[1/4] Juntando o código do app, as telas e o ícone...');
 run(path.join(tools, 'aapt' + exe), ['package', '-f', '-M', manifest, '-I', platform, '-S', path.join(root, 'res'), '-A', path.join(base, 'assets'), '-F', raw]);
-console.log('[2/4] Colocando o Node.js e o motor da IA local...');
+console.log('[2/4] Colocando o Node.js, o motor da IA local, o compilador C++ e o Python...');
 run(path.join(tools, 'aapt' + exe), ['add', raw, 'classes.dex', ...libs], { cwd: base, stdio: ['ignore', 'ignore', 'inherit'] });
 console.log('[3/4] Alinhando o APK...');
 run(path.join(tools, 'zipalign' + exe), ['-f', '4', raw, aligned]);

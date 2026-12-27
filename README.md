@@ -6,8 +6,13 @@ An artificial intelligence agent for Android that chats, creates and edits code,
 
 - **Local model:** runs on the phone itself and works offline once downloaded.
 - **Claude Code (optional):** installed by the app when you ask for it; uses the internet and your Claude account.
+- **C++, SDL3 and Python 3 on the phone:** `g++`, `gcc`, `python3` and `pip` are included, so the AI can write a game, compile it and open it, with no computer.
 - **Editor and terminal** inside the app, with Node.js ready to use.
 - **Six languages:** English, Portuguese, Spanish, French, German and Italian.
+
+## 3 C++ games, made on a phone
+
+<p align="center"><a href="prints/games-demo.mp4"><img src="prints/games-demo.gif" width="720" alt="Claude creating Neon Breakout, Neon Shooter and Fruit Slash in JsCodex"></a><br>Claude writes each game in C++ with SDL3, the app compiles it on the phone, and it opens full screen.<br><a href="prints/games-demo.mp4">Watch the video</a> (91 s). Recorded on a phone, with the waits cut and the footage sped up; a script typed the requests and played. Creating each game took about 2 to 9 minutes.</p>
 
 ## Screens
 

@@ -1,1 +1,1 @@
-module.exports={"claudeCode":true,"phoneFiles":true};
+module.exports={"claudeCode":true,"phoneFiles":true,"cpp":true,"python":true};

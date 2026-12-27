@@ -13,6 +13,7 @@
         <meta-data android:name="jsui.plugin" android:value="com.jsbyte.jscodex.JsCodexPlugin"/>
         <provider android:name="com.jsbyte.jscodex.SharedFiles" android:authorities="@@PACOTE@@.files" android:exported="false" android:grantUriPermissions="true"/>
         <service android:name="com.jsbyte.jscodex.BackgroundService" android:exported="false" android:foregroundServiceType="@integer/service_special_use"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Agente de IA local: gera respostas e baixa modelos fora da tela"/></service>
+        <activity android:name="com.jsbyte.jscodex.ProgramScreen" android:process=":tela" android:exported="false" android:hardwareAccelerated="true" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" android:configChanges="layoutDirection|locale|fontScale|orientation|uiMode|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation|density"/>
         <activity android:name="com.jsbyte.jsui.MainActivity" android:exported="true" android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|keyboardHidden">
             <intent-filter>

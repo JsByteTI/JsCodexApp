@@ -2,3 +2,6 @@ saida/
 ferramentas/
 *.keystore
 *.jks
+base/lib/arm64-v8a/libLLVM.so
+base/lib/arm64-v8a/libclang-cpp.so
+*.parte
