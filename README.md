@@ -9,10 +9,11 @@ An artificial intelligence agent for Android that chats, creates and edits code,
 - **Local model:** runs on the phone itself and works offline once downloaded.
 - **Claude Code (optional):** installed by the app when you ask for it; uses the internet and your Claude account.
 - **C++, SDL3 and Python 3 on the phone:** `g++`, `gcc`, `python3` and `pip` are included, so the AI can write a game, compile it and open it, with no computer.
+- **Real developer tools:** `git`, `curl`, `wget`, `ssh`, `make` and `cmake` work in the terminal of the app, with nothing else to install.
 - **Editor and terminal** inside the app, with Node.js ready to use.
 - **Six languages:** English, Portuguese, Spanish, French, German and Italian.
 
-<p align="center"><a href="https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.1/JsCodex-0.1.1.apk"><img src="prints/download.svg" width="260" alt="Download APK"></a><br>Version 0.1.1, 118 MB. Android 8 or newer, 64-bit (arm64-v8a). Open the file on the phone and allow the installation.</p>
+<p align="center"><a href="https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.2/JsCodex-0.1.2.apk"><img src="prints/download.svg" width="260" alt="Download APK"></a><br>Version 0.1.2, 135 MB. Android 8 or newer, 64-bit (arm64-v8a). Open the file on the phone and allow the installation.</p>
 
 ## 3 C++ games, made on a phone
 
@@ -92,7 +93,7 @@ npm run wifi
 
 Installing again over the app keeps your chats. When you finish, turn debugging off on the phone.
 
-**Without a computer:** [download the ready-made APK](https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.1/JsCodex-0.1.1.apk) on the phone and open it. If you built your own, copy the APK from the `saida` folder to the phone and open it. Android will ask you to allow the installation.
+**Without a computer:** [download the ready-made APK](https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.2/JsCodex-0.1.2.apk) on the phone and open it. If you built your own, copy the APK from the `saida` folder to the phone and open it. Android will ask you to allow the installation.
 
 The first time, choose a model to download, preferably over Wi-Fi: they take from 0.3 GB to a few GB.
 

@@ -1,0 +1,1 @@
+"use strict";const{spawnSync:r}=require("node:child_process"),s=require("../cpp"),{prepareCmake:c}=require("../tools");s.prepare();const{status:o,error:e}=r(c(),process.argv.slice(2),{stdio:"inherit"});e&&console.error(`cmake: ${e.message}`),process.exitCode=o??1;
