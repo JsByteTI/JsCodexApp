@@ -10,7 +10,7 @@ An artificial intelligence agent for Android that chats, creates and edits code,
 - **Editor and terminal** inside the app, with Node.js ready to use.
 - **Six languages:** English, Portuguese, Spanish, French, German and Italian.
 
-<p align="center"><a href="https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.0/JsCodex-0.1.0.apk"><img src="prints/download.svg" width="260" alt="Download APK"></a><br>Version 0.1.0, 118 MB. Android 8 or newer, 64-bit (arm64-v8a). Open the file on the phone and allow the installation.</p>
+<p align="center"><a href="https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.1/JsCodex-0.1.1.apk"><img src="prints/download.svg" width="260" alt="Download APK"></a><br>Version 0.1.1, 118 MB. Android 8 or newer, 64-bit (arm64-v8a). Open the file on the phone and allow the installation.</p>
 
 ## 3 C++ games, made on a phone
 
@@ -90,7 +90,7 @@ npm run wifi
 
 Installing again over the app keeps your chats. When you finish, turn debugging off on the phone.
 
-**Without a computer:** [download the ready-made APK](https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.0/JsCodex-0.1.0.apk) on the phone and open it. If you built your own, copy the APK from the `saida` folder to the phone and open it. Android will ask you to allow the installation.
+**Without a computer:** [download the ready-made APK](https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.1/JsCodex-0.1.1.apk) on the phone and open it. If you built your own, copy the APK from the `saida` folder to the phone and open it. Android will ask you to allow the installation.
 
 The first time, choose a model to download, preferably over Wi-Fi: they take from 0.3 GB to a few GB.
 
@@ -98,11 +98,13 @@ The first time, choose a model to download, preferably over Wi-Fi: they take fro
 
 - **All files** (optional): only to work on projects outside the app folder.
 - **Notifications and background:** to continue a task while the app is off screen.
-- **Internet:** to download models and use Claude.
+- **Internet:** to download models, use Claude, check for updates and send feedback.
 
 ## Your data
 
 With the local model, chats and files stay on the phone. When you use Claude, the messages and the files it reads go to Anthropic, under your account. The agent asks for permission before editing or running anything; check what it proposes.
+
+Once a day, the app asks `codex.jsbyte.com.br` whether there is a new version; nothing from your chats or files is sent. **Send feedback**, in Settings, sends JsByte only the text you write and the app and Android versions.
 
 ## License
 

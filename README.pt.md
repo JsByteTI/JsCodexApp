@@ -10,7 +10,7 @@ Um agente de inteligência artificial para Android que conversa, cria e edita c�
 - **Editor e terminal** dentro do app, com Node.js pronto para usar.
 - **Seis idiomas:** português, inglês, espanhol, francês, alemão e italiano.
 
-<p align="center"><a href="https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.0/JsCodex-0.1.0.apk"><img src="prints/baixar.svg" width="260" alt="Baixar o APK"></a><br>Versão 0.1.0, 118 MB. Android 8 ou mais novo, de 64 bits (arm64-v8a). Abra o arquivo no celular e autorize a instalação.</p>
+<p align="center"><a href="https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.1/JsCodex-0.1.1.apk"><img src="prints/baixar.svg" width="260" alt="Baixar o APK"></a><br>Versão 0.1.1, 118 MB. Android 8 ou mais novo, de 64 bits (arm64-v8a). Abra o arquivo no celular e autorize a instalação.</p>
 
 ## 3 jogos em C++, feitos no celular
 
@@ -90,7 +90,7 @@ npm run wifi
 
 Instalar de novo por cima mantém as conversas. Quando terminar, desligue a depuração no celular.
 
-**Sem computador:** [baixe o APK pronto](https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.0/JsCodex-0.1.0.apk) no celular e abra. Se você montou o seu, copie o APK da pasta `saida` para o celular e abra. O Android vai pedir para permitir a instalação.
+**Sem computador:** [baixe o APK pronto](https://github.com/JsByteTI/JsCodexApp/releases/download/v0.1.1/JsCodex-0.1.1.apk) no celular e abra. Se você montou o seu, copie o APK da pasta `saida` para o celular e abra. O Android vai pedir para permitir a instalação.
 
 Na primeira vez, escolha um modelo para baixar, de preferência no Wi-Fi: eles ocupam de 0,3 GB a alguns GB.
 
@@ -98,11 +98,13 @@ Na primeira vez, escolha um modelo para baixar, de preferência no Wi-Fi: eles o
 
 - **Todos os arquivos** (opcional): só para mexer em projetos fora da pasta do app.
 - **Notificações e segundo plano:** para continuar uma tarefa com o app fora da tela.
-- **Internet:** para baixar modelos e usar o Claude.
+- **Internet:** para baixar modelos, usar o Claude, procurar atualizações e enviar opiniões.
 
 ## Seus dados
 
 Com o modelo local, as conversas e os arquivos ficam no telefone. Ao usar o Claude, as mensagens e os arquivos que ele ler vão para a Anthropic, com a sua conta. O agente pede permissão antes de editar ou executar; confira o que ele propõe.
+
+Uma vez por dia, o app pergunta ao `codex.jsbyte.com.br` se há versão nova; nada das suas conversas ou arquivos vai junto. **Enviar opinião**, nos Ajustes, envia ao JsByte só o texto que você escrever e as versões do app e do Android.
 
 ## Licença
 
